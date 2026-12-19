@@ -1,0 +1,23 @@
+# OpenBao on the Proxmox host. Started by `just bao-up`, which sets these
+# variables and prepares the data directory. Docker Compose is a prerequisite for
+# building the infrastructure: `sudo apt install docker-compose`.
+name: ${BAO_NAME:-openbao}
+
+services:
+  openbao:
+    image: openbao/openbao:2.7.2
+    container_name: ${BAO_NAME:-openbao}
+    restart: unless-stopped
+    # The image adds -config=/openbao/config itself.
+    command: server
+    ports:
+      - ${BAO_IP:-192.168.1.15}:${BAO_PORT:-8200}:8200
+    environment:
+      BAO_ADDR: https://127.0.0.1:8200
+      BAO_CACERT: /openbao/tls/tls.crt
+      BAO_API_ADDR: https://${BAO_IP:-192.168.1.15}:${BAO_PORT:-8200}
+    volumes:
+      - ./config.hcl:/openbao/config/config.hcl:ro
+      - ${BAO_DATA:-/var/lib/openbao}/tls:/openbao/tls
+      - ${BAO_DATA:-/var/lib/openbao}/data:/openbao/file
+      - ${BAO_DATA:-/var/lib/openbao}/logs:/openbao/logs

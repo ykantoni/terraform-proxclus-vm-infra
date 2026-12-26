@@ -1,7 +1,10 @@
 proxmox_endpoint = "https://192.168.1.15:8006/"
 proxmox_node     = "jupiter"
 
-datastore_id = "sdc-storage"
+# md126p: the 1.8 TB RAID5 (spinning disks). VM disks used to be on
+# sdc-storage, the 220 GB SSD, but 6 thin 100 GB disks overcommit it: when it
+# filled, every VM paused with io-error.
+datastore_id = "md126p"
 bridge       = "vmbr0"
 
 nodes = {

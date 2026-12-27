@@ -23,5 +23,7 @@ variable "nodes" {
     memory = optional(number, 4096)
     disk   = optional(number, 32)
     pcigpu = optional(string, null)
+
+    datastore_id = optional(string, null)
   }))
 }

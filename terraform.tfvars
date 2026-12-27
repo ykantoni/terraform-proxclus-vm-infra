@@ -15,8 +15,12 @@ nodes = {
     mac    = "BC:24:11:00:01:01"
     role   = "controlplane"
     cores  = 2
-    memory = 6144
+    memory = 8192
     disk   = 100
+
+    # etcd needs low fsync latency: on the RAID5 its requests averaged 3 s
+    # and the API dropped. cp1 uses ~5 GB, so the SSD has room for it.
+    datastore_id = "sdc-storage"
   }
 
   worker1 = {

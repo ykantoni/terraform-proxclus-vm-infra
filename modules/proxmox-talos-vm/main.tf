@@ -33,7 +33,7 @@ resource "proxmox_virtual_environment_vm" "talos" {
 
   disk {
     interface    = "scsi0"
-    datastore_id = var.datastore_id
+    datastore_id = coalesce(each.value.datastore_id, var.datastore_id)
     size         = each.value.disk
 
     cache   = "writethrough"

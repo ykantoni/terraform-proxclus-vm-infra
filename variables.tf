@@ -9,7 +9,7 @@ variable "proxmox_node" {
 }
 
 variable "datastore_id" {
-  description = "Proxmox datastore for Talos VM disks"
+  description = "Proxmox datastore for Talos VM disks, unless a node sets its own datastore_id"
   type        = string
   default     = "local-lvm"
 }
@@ -35,6 +35,9 @@ variable "nodes" {
     cores  = optional(number, 4)
     memory = optional(number, 4096)
     disk   = optional(number, 32)
+
+    # Overrides var.datastore_id for this node's disk.
+    datastore_id = optional(string, null)
   }))
 
   validation {

@@ -1,10 +1,10 @@
 proxmox_endpoint = "https://192.168.1.15:8006/"
 proxmox_node     = "jupiter"
 
-# md126p: the 1.8 TB RAID5 (spinning disks). VM disks used to be on
-# sdc-storage, the 220 GB SSD, but 6 thin 100 GB disks overcommit it: when it
-# filled, every VM paused with io-error.
-datastore_id = "md126p"
+# ssd-thin: LVM-thin pool (1850 GiB) on the 2 TB WD Blue SSD. It is thin, so
+# keep the total size of all its disks below the pool size: when sdc-storage,
+# the 220 GB SSD, was overcommitted and filled, every VM paused with io-error.
+datastore_id = "ssd-thin"
 bridge       = "vmbr0"
 
 nodes = {
@@ -19,7 +19,8 @@ nodes = {
     disk   = 100
 
     # etcd needs low fsync latency: on the RAID5 its requests averaged 3 s
-    # and the API dropped. cp1 uses ~5 GB, so the SSD has room for it.
+    # and the API dropped. cp1 uses ~5 GB, and on its own SSD etcd does not
+    # compete with the workers' Longhorn traffic on ssd-thin.
     datastore_id = "sdc-storage"
   }
 

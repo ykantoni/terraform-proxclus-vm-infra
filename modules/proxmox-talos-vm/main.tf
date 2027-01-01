@@ -41,6 +41,22 @@ resource "proxmox_virtual_environment_vm" "talos" {
     ssd     = true
   }
 
+  # Longhorn's own disk, so replicas can't fill the system disk. k8s-infra's
+  # Talos patch formats and mounts it at /var/mnt/longhorn.
+  dynamic "disk" {
+    for_each = each.value.longhorn_disk != null ? [each.value.longhorn_disk] : []
+
+    content {
+      interface    = "scsi1"
+      datastore_id = coalesce(each.value.datastore_id, var.datastore_id)
+      size         = disk.value
+
+      cache   = "none"
+      discard = "on"
+      ssd     = true
+    }
+  }
+
   network_device {
     bridge      = var.bridge
     model       = "virtio"

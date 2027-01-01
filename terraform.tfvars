@@ -34,6 +34,8 @@ nodes = {
     memory = 12284
     disk   = 100
     pcigpu = "RTX5060Ti"
+
+    longhorn_disk = 200
   }
 
   worker2 = {
@@ -45,6 +47,8 @@ nodes = {
     cores  = 4
     memory = 8192
     disk   = 100
+
+    longhorn_disk = 200
   }
 
   worker3 = {
@@ -56,6 +60,8 @@ nodes = {
     cores  = 4
     memory = 8192
     disk   = 100
+
+    longhorn_disk = 200
   }
 
   worker4 = {
@@ -67,6 +73,8 @@ nodes = {
     cores  = 4
     memory = 8192
     disk   = 100
+
+    longhorn_disk = 200
   }
 
   worker5 = {
@@ -78,5 +86,7 @@ nodes = {
     cores  = 4
     memory = 8192
     disk   = 100
+
+    longhorn_disk = 200
   }
 }

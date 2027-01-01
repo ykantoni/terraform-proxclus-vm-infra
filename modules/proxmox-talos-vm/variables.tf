@@ -24,6 +24,7 @@ variable "nodes" {
     disk   = optional(number, 32)
     pcigpu = optional(string, null)
 
-    datastore_id = optional(string, null)
+    datastore_id  = optional(string, null)
+    longhorn_disk = optional(number, null)
   }))
 }

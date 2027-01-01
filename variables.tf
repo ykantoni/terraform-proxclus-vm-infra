@@ -38,6 +38,9 @@ variable "nodes" {
 
     # Overrides var.datastore_id for this node's disk.
     datastore_id = optional(string, null)
+
+    # Size in GiB of a second disk (scsi1) for Longhorn; null adds none.
+    longhorn_disk = optional(number, null)
   }))
 
   validation {
